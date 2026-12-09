@@ -12,12 +12,29 @@
       "tiktok": "ahyan2223",
       "facebook": "https://www.facebook.com/profile.php?id=61596496036544",
       "douyin": "https://www.douyin.com/user/MS4wLjABAAAAtDVWVa4qimnB0qS4ggaM3sWlJiubG9ntRrbWdfBpeiVkGJ8DKLM54iV5kQMrUBnC"
+    },
+    {
+      "id": "mrzy",
+      "name": "Mr.ZY 陈ZY",
+      "instagram": "mrzy.chen",
+      "tiktok": "",
+      "facebook": "",
+      "douyin": ""
     }
   ],
   "apify": {
-    "instagram": { "perProfile": 20 },
-    "tiktok": { "perProfile": 20 },
-    "facebook": { "perProfile": 15 },
-    "douyin": { "perProfile": 15, "actor": "gio21/douyin-scraper" }
+    "instagram": {
+      "perProfile": 20
+    },
+    "tiktok": {
+      "perProfile": 20
+    },
+    "facebook": {
+      "perProfile": 15
+    },
+    "douyin": {
+      "perProfile": 15,
+      "actor": "gio21/douyin-scraper"
+    }
   }
 }
