@@ -1,0 +1,23 @@
+{
+  "site": {
+    "name": "Ahyan Creator",
+    "schedule": "08:07",
+    "timezone": "Asia/Kuala_Lumpur"
+  },
+  "creators": [
+    {
+      "id": "ahyan",
+      "name": "阿衍",
+      "instagram": "ahyan2223",
+      "tiktok": "",
+      "facebook": "",
+      "douyin": ""
+    }
+  ],
+  "apify": {
+    "instagram": { "perProfile": 20 },
+    "tiktok": { "perProfile": 20 },
+    "facebook": { "perProfile": 15 },
+    "douyin": { "perProfile": 15, "actor": "gio21/douyin-scraper" }
+  }
+}
