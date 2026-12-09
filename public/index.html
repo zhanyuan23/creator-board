@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator Leaderboard</title>
+<meta name="claude:search" content="A public leaderboard page for a creator agency, ranking its creators by total views across Facebook, Instagram, TikTok and Douyin. Visitors switch platforms, compare followers, views and engagement, expand a creator for a per-platform breakdown and browse the top videos. Dark interface with a yellow accent and an English/Chinese toggle, like a creator stats board or influencer ranking.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a live scoreboard — confident, numeric, no fluff
+   IDEA: a stadium results board: dark field, one yellow highlight on the leader
+   PICTURE: the ranking table itself, leader row lit in yellow
+   COLOUR+TYPE: charcoal field, chalk text, signal yellow; Manrope + Noto Sans SC, tabular figures
+   LAYOUT: title, platform tabs, three totals, ranking, then top content grid */
+:root{color-scheme:dark;--bg:#0e1014;--panel:#161a21;--panel2:#1c212a;--line:#272d38;--ink:#eef1f5;--mute:#8b94a5;--acc:#ffd84a;--accInk:#1a1503;
+--fb:#5b8cff;--ig:#ff5fa2;--tt:#35e0d0;--dy:#b68cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:9px;padding:8px 14px;min-height:38px;color:var(--mute);font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+</style>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h12l8 10-8 10H6l8-10z" fill="var(--acc)"/><path d="M14 16 6 6h6l8 10-8 10H6z" fill="#b89300"/></svg>
+    <span id="site">Creator</span>
+  </div>
+  <div class="seg" role="group" aria-label="Language">
+    <button data-lang="en">English</button><button data-lang="zh">中文</button>
+  </div>
+</header>
+</div>
+
+<style>
+.hero{padding:clamp(32px,6vw,64px) 0 28px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:5px 14px;font-size:14px;color:var(--mute);font-weight:600}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(255,216,74,.15);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,216,74,0)}}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;letter-spacing:-.025em;margin:18px 0 14px;font-weight:800;text-wrap:balance;max-width:16em}
+.lede{color:#c5cbd6;max-width:38em;margin:0 0 14px;font-size:17px}
+.upd{font-size:13px;color:var(--mute);margin:0}
+.upd b{color:#c5cbd6;font-weight:600}
+.note{display:none;margin-top:14px;font-size:13px;color:var(--accInk);background:var(--acc);border-radius:8px;padding:6px 12px;font-weight:700;width:fit-content}
+.note.on{display:block}
+</style>
+<div class="wrap">
+<section class="hero">
+  <span class="pill"><i></i><span data-t="pill">Leaderboard</span></span>
+  <h1 id="h1">A public leaderboard of our creators.</h1>
+  <p class="lede" data-t="lede"></p>
+  <p class="upd" id="upd">&nbsp;</p>
+  <p class="note" id="note" data-t="sample"></p>
+</section>
+</div>
+
+<style>
+.tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px}
+.tabs button{flex:none;display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:10px;padding:10px 18px;min-height:44px;color:var(--mute);font-weight:700;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px #343b48}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card h3{margin:0;font-size:14px;color:var(--mute);font-weight:600}
+.big{font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:6px 0 2px}
+.card small{font-size:13px;color:var(--mute)}
+.card.lead{background:linear-gradient(160deg,#2a2510,var(--panel) 70%);border-color:#4a4016}
+.card.lead .big{color:var(--acc)}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.stats .card:first-child{grid-column:1/-1}}
+</style>
+<div class="wrap">
+  <nav class="tabs scroll" id="tabs" aria-label="Platforms"></nav>
+  <section class="stats" id="stats"></section>
+</div>
+
+<style>
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px clamp(14px,2.4vw,26px);margin-bottom:28px}
+.phead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.phead h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.phead p{margin:2px 0 0;color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px}
+th{font-size:12px;color:var(--mute);font-weight:700;text-align:right;padding:4px 12px}
+th:nth-child(-n+2){text-align:left}
+td{padding:12px;text-align:right;background:var(--panel2);border-block:1px solid transparent}
+td:first-child{border-radius:12px 0 0 12px;text-align:left;width:48px;color:var(--mute);font-weight:800}
+td:last-child{border-radius:0 12px 12px 0}
+td:nth-child(2){text-align:left}
+tr.row{cursor:pointer}
+tr.row:hover td{border-color:#343b48}
+tr.r1 td{background:#3b3312;border-color:#5d5019}tr.r1 td:first-child{color:var(--acc)}
+.who{display:flex;align-items:center;gap:12px;font-weight:700}
+.who .pfs{display:flex;gap:4px;margin-top:3px}
+.av{position:relative;overflow:hidden;width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;color:#0e1014;font-size:16px}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sub td{padding:4px 12px 14px;background:transparent}
+.bd{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;text-align:left}
+.bd div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.bd b{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:14px;margin-bottom:4px}
+.bd a{color:var(--acc);text-decoration:none;font-weight:700}
+.bd em{font-style:normal;color:#ff8a6b}
+.short{display:none}
+.more{display:block;margin:10px auto 0;border:1px solid var(--line);background:none;border-radius:10px;padding:10px 18px;min-height:44px;color:var(--ink);font-weight:700}
+.more[hidden]{display:none}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+@media(max-width:620px){.full{display:none}.short{display:inline}td,th{padding:10px 6px}td:first-child{width:30px}.av{width:34px;height:34px}.who{gap:8px;font-size:14px}.hide-s{display:none}}
+</style>
+<div class="wrap">
+<section class="panel">
+  <div class="phead">
+    <div><h2 data-t="topC">Top Creators</h2><p id="csub"></p></div>
+    <div class="seg" id="csort"></div>
+  </div>
+  <table id="tbl"><thead><tr><th>#</th><th data-t="creator">Creator</th><th data-t="views">Views</th><th data-t="followers">Followers</th><th class="hide-s" data-t="eng">Engagement</th></tr></thead><tbody></tbody></table>
+  <button class="more" id="more" hidden></button>
+</section>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.post{display:flex;flex-direction:column;background:var(--panel2);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s}
+.post:hover{transform:translateY(-3px);border-color:#3a4250}
+.th{position:relative;aspect-ratio:4/5;background:#222833;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;font-weight:900;color:rgba(255,255,255,.85)}
+.rk{position:absolute;top:8px;left:8px;background:rgba(14,16,20,.8);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:800}
+.rk.g{background:var(--acc);color:var(--accInk)}
+.vw{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-weight:800;font-size:18px;display:flex;align-items:center;gap:6px}
+.pb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pb strong{font-size:14px;display:flex;align-items:center;gap:6px}
+.pb p{margin:0;font-size:13px;color:#b5bcc8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.ms{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--mute);margin-top:auto;padding-top:4px}
+.ms span{display:inline-flex;align-items:center;gap:4px}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:10px}.vw{font-size:15px}.ph{font-size:40px}}
+footer{color:var(--mute);font-size:13px;padding:10px 0 40px;text-align:center}
+</style>
+<div class="wrap">
+<section class="panel">
+  <div class="phead">
+    <div><h2 data-t="topV">Top Content</h2><p id="vsub"></p></div>
+    <div class="seg" id="vsort"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+<footer id="foot"></footer>
+</div>
+
+<script>
+{
+const T={
+ en:{pill:'Leaderboard',h1:n=>`A public leaderboard of the creators behind ${n}.`,lede:'Every creator we work with, ranked by real views — and their best videos, ranked by views and engagement. Pulled straight from each platform every morning.',
+  upd:(l,n)=>`Updated daily · last <b>${l}</b> · next tomorrow from <b>${n}</b>`,stale:(c,d)=>` · ${c} account${c>1?'s':''} not updated since ${d}`,
+  sample:'Sample data — your real creators appear after the first daily run',all:'All Platforms',tf:'Total Followers',tv:'Total Views',te:'Total Engagement',
+  creators:n=>`${n} creators`,posts:n=>`across ${n} posts`,lcs:'likes, comments & shares',topC:'Top Creators',topV:'Top Content',creator:'Creator',views:'Views',followers:'Followers',eng:'Engagement',
+  by:{views:'by views',followers:'by followers',eng:'by engagement'},sv:'Views',sf:'Followers',se:'Engagement',more:n=>`Show all ${n}`,less:'Show top 10',
+  profile:'Open profile',manual:'entered manually',stalePf:'not updated since',never:'not fetched yet',nposts:n=>`${n} posts tracked`,none:'No data for this platform yet.',
+  foot:'Numbers are public counts collected automatically. Views add up every post tracked since the board started.',pfAll:'All platforms'},
+ zh:{pill:'排行榜',h1:n=>`${n} 旗下创作者公开排行榜`,lede:'按真实播放量给每位合作创作者排名，再按播放和互动挑出他们最好的作品。数据每天早上直接从各平台更新。',
+  upd:(l,n)=>`每日更新 · 上次 <b>${l}</b> · 下次 明天 <b>${n}</b> 起`,stale:(c,d)=>` · ${c} 个账号自 ${d} 起未更新`,
+  sample:'示例数据：第一次每日更新后会换成你的真实创作者',all:'全部平台',tf:'总粉丝',tv:'总播放',te:'总互动',
+  creators:n=>`${n} 位创作者`,posts:n=>`共 ${n} 条作品`,lcs:'点赞、评论与分享',topC:'创作者排名',topV:'热门作品',creator:'创作者',views:'播放',followers:'粉丝',eng:'互动',
+  by:{views:'按播放',followers:'按粉丝',eng:'按互动'},sv:'播放',sf:'粉丝',se:'互动',more:n=>`查看全部 ${n} 位`,less:'只看前 10',
+  profile:'打开主页',manual:'手动填写',stalePf:'未更新，最后一次',never:'还没抓到',nposts:n=>`已追踪 ${n} 条作品`,none:'这个平台暂时没有数据。',
+  foot:'数字为系统自动收集的公开数据。播放量是开始追踪以来所有作品的累计。',pfAll:'全部平台'}};
+const PF={facebook:['Facebook','var(--fb)'],instagram:['Instagram','var(--ig)'],tiktok:['TikTok','var(--tt)'],douyin:['抖音 Douyin','var(--dy)']};
+const PFE={facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',douyin:'Douyin'};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const full=n=>Math.round(n||0).toLocaleString('en-US');
+const cf=new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1});
+const short=n=>cf.format(n||0);
+const both=n=>`<span class="full">${full(n)}</span><span class="short">${short(n)}</span>`;
+const hue=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
+const av=c=>`<span class="av" style="background:hsl(${hue(c.id)} 70% 70%)">${esc([...(c.name||'?')][0])}${c.avatar?`<img src="${esc(c.avatar)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;
+const I={like:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',cmt:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>',shr:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 4l7 7-7 7v-4c-5 0-8.5 1.6-11 5 1-5 4-10 11-11z"/></svg>'};
+const dot=p=>`<span class="dot" style="background:${PF[p][1]}" title="${PFE[p]}"></span>`;
+
+let L='zh',pf='all',cs='views',vs='views',all=false,open=new Set(),D=null;
+try{L=localStorage.getItem('lang')||(navigator.language.startsWith('zh')?'zh':'en')}catch(e){}
+
+function fmtDate(iso,withTime=true){
+  if(!iso)return '—';
+  return new Intl.DateTimeFormat(L==='zh'?'zh-CN':'en-US',{month:'short',day:'numeric',...(withTime?{hour:'2-digit',minute:'2-digit',hour12:false}:{}),timeZone:D.timezone||'Asia/Kuala_Lumpur'}).format(new Date(iso));
+}
+function sumFor(c){
+  const ps=pf==='all'?Object.values(c.platforms):(c.platforms[pf]?[c.platforms[pf]]:[]);
+  if(!ps.length)return null;
+  return ps.reduce((a,p)=>({views:a.views+p.views,followers:a.followers+p.followers,eng:a.eng+p.engagement,posts:a.posts+p.posts}),{views:0,followers:0,eng:0,posts:0});
+}
+function render(){
+  const t=T[L];
+  document.documentElement.lang=L==='zh'?'zh':'en';
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+  const name=D.site?.name||'Creator';
+  $('#site').textContent=name;$('#h1').textContent=t.h1(name);document.title=`${name} · ${t.pill}`;
+  $('#upd').innerHTML=t.upd(esc(fmtDate(D.updatedAt)),esc(D.schedule||'08:07'))+(D.staleCount?esc(t.stale(D.staleCount,fmtDate(D.staleSince))):'');
+  $('#note').classList.toggle('on',!!D.sample);
+  $('#tabs').innerHTML=['all',...Object.keys(PF)].map(k=>`<button data-pf="${k}" aria-pressed="${pf===k}">${k==='all'?'':dot(k)}${k==='all'?t.all:esc(L==='zh'?PF[k][0]:PFE[k])}</button>`).join('');
+
+  const rows=D.creators.map(c=>({c,s:sumFor(c)})).filter(r=>r.s);
+  const tot=rows.reduce((a,r)=>({f:a.f+r.s.followers,v:a.v+r.s.views,e:a.e+r.s.eng,p:a.p+r.s.posts}),{f:0,v:0,e:0,p:0});
+  $('#stats').innerHTML=[[t.tf,tot.f,t.creators(rows.length)],[t.tv,tot.v,t.posts(full(tot.p))],[t.te,tot.e,t.lcs]]
+    .map(([h,n,s],i)=>`<div class="card${i===1?' lead':''}"><h3>${esc(h)}</h3><div class="big num">${full(n)}</div><small>${esc(s)}</small></div>`).join('');
+
+  const key={views:'views',followers:'followers',eng:'eng'}[cs];
+  rows.sort((a,b)=>b.s[key]-a.s[key]);
+  const pfLabel=pf==='all'?t.pfAll:(L==='zh'?PF[pf][0]:PFE[pf]);
+  $('#csub').textContent=`${pfLabel} · ${t.by[cs]}`;
+  $('#csort').innerHTML=[['views',t.sv],['followers',t.sf],['eng',t.se]].map(([k,l])=>`<button data-cs="${k}" aria-pressed="${cs===k}">${esc(l)}</button>`).join('');
+  const shown=all?rows:rows.slice(0,10);
+  $('#tbl tbody').innerHTML=shown.length?shown.map((r,i)=>{
+    const c=r.c,o=open.has(c.id);
+    const pfs=Object.keys(c.platforms).filter(k=>pf==='all'||k===pf);
+    const sub=o?`<tr class="sub"><td colspan="5"><div class="bd">${pfs.map(k=>{const p=c.platforms[k];
+      const st=p.manual?esc(t.manual):!p.lastOk?`<em>${esc(t.never)}</em>`:(Date.now()-Date.parse(p.lastOk)>30*3600e3?`<em>${esc(t.stalePf)} ${esc(fmtDate(p.lastOk))}</em>`:esc(t.nposts(p.posts)));
+      return `<div><b>${dot(k)}${esc(PFE[k])}</b>${esc(t.sf)} <span class="num">${full(p.followers)}</span><br>${esc(t.sv)} <span class="num">${full(p.views)}</span><br>${esc(t.se)} <span class="num">${full(p.engagement)}</span><br>${st}${p.url?`<br><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t.profile)} ↗</a>`:''}</div>`}).join('')}</div></td></tr>`:'';
+    return `<tr class="row${i===0?' r1':''}" data-id="${esc(c.id)}" aria-expanded="${o}"><td>${i+1}</td><td><div class="who">${av(c)}<div>${esc(c.name)}<div class="pfs">${Object.keys(c.platforms).map(dot).join('')}</div></div></div></td><td class="num">${both(r.s.views)}</td><td class="num">${short(r.s.followers)}</td><td class="num hide-s">${both(r.s.eng)}</td></tr>${sub}`;
+  }).join(''):`<tr><td colspan="5" class="empty">${esc(t.none)}</td></tr>`;
+  const m=$('#more');m.hidden=rows.length<=10;m.textContent=all?t.less:t.more(rows.length);
+
+  $('#vsub').textContent=`${pfLabel} · ${t.by[vs]}`;
+  $('#vsort').innerHTML=[['views',t.sv],['eng',t.se]].map(([k,l])=>`<button data-vs="${k}" aria-pressed="${vs===k}">${esc(l)}</button>`).join('');
+  const byId=Object.fromEntries(D.creators.map(c=>[c.id,c]));
+  const eng=p=>p.likes+p.comments+p.shares;
+  const posts=D.posts.filter(p=>byId[p.creator]&&(pf==='all'||p.platform===pf)).sort((a,b)=>vs==='views'?b.views-a.views:eng(b)-eng(a)).slice(0,12);
+  $('#grid').innerHTML=posts.length?posts.map((p,i)=>{const c=byId[p.creator];
+    const ph=`<div class="ph" style="background:linear-gradient(150deg,hsl(${hue(p.id)} 45% 34%),${PF[p.platform][1]})">${esc([...c.name][0])}</div>`;
+    const tag=p.url?'a':'div';
+    return `<${tag} class="post"${p.url?` href="${esc(p.url)}" target="_blank" rel="noopener"`:''}><div class="th">${ph}${p.thumb?`<img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="rk${i<3?' g':''}">${i+1}</span><div class="vw num">${vs==='views'?'▶ '+short(p.views):'♥ '+short(eng(p))}</div></div>
+      <div class="pb"><strong>${dot(p.platform)}${esc(c.name)}</strong><p>${esc(p.caption)}</p><div class="ms num"><span>${I.like} ${short(p.likes)}</span><span>${I.cmt} ${short(p.comments)}</span><span>${I.shr} ${short(p.shares)}</span></div></div></${tag}>`}).join('')
+    :`<p class="empty">${esc(t.none)}</p>`;
+  $('#foot').textContent=t.foot;
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,tr.row');if(!b)return;
+  if(b.dataset.lang){L=b.dataset.lang;try{localStorage.setItem('lang',L)}catch(_){}}
+  else if(b.dataset.pf){pf=b.dataset.pf;open.clear()}
+  else if(b.dataset.cs)cs=b.dataset.cs;
+  else if(b.dataset.vs)vs=b.dataset.vs;
+  else if(b.id==='more')all=!all;
+  else if(b.dataset.id){open.has(b.dataset.id)?open.delete(b.dataset.id):open.add(b.dataset.id)}
+  else return;
+  render();
+});
+
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;render()})
+  .catch(()=>{$('#upd').textContent='data.json 读取失败 / Could not load data.json'});
+}
+</script>
+</body>
+</html>
