@@ -190,7 +190,8 @@ const T={
   by:{views:'by views',followers:'by followers',eng:'by engagement'},sv:'Views',sf:'Followers',se:'Engagement',more:n=>`Show all ${n}`,less:'Show top 10',crown:'No.1',
   profile:'Open profile',manual:'entered manually',stalePf:'not updated since',never:'not fetched yet',nposts:n=>`${n} posts tracked`,none:'No data for this platform yet.',
   foot:'Public counts from each platform, collected automatically every day. Views add up every post tracked since the board started.',pfAll:'All platforms'}};
-const PF={facebook:['Facebook','var(--fb)'],instagram:['Instagram','var(--ig)'],tiktok:['TikTok','var(--tt)'],douyin:['抖音','var(--dy)']};
+const PF={instagram:['Instagram','var(--ig)'],facebook:['Facebook','var(--fb)'],tiktok:['TikTok','var(--tt)'],douyin:['抖音','var(--dy)']};
+const ORD=Object.keys(PF),pfsOf=c=>ORD.filter(k=>c.platforms[k]);
 const PFE={facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',douyin:'Douyin'};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -251,11 +252,11 @@ function render(){
   const shown=all?rows:rows.slice(0,10),top=Math.max(1,...rows.map(r=>r.s[key]));
   $('#tbl tbody').innerHTML=shown.length?shown.map((r,i)=>{
     const c=r.c,o=open.has(c.id);
-    const pfs=Object.keys(c.platforms).filter(k=>pf==='all'||k===pf);
+    const pfs=pfsOf(c).filter(k=>pf==='all'||k===pf);
     const sub=o?`<tr class="sub"><td colspan="5"><div class="bd">${pfs.map(k=>{const p=c.platforms[k];
       const st=p.manual?esc(t.manual):!p.lastOk?`<em>${esc(t.never)}</em>`:(Date.now()-Date.parse(p.lastOk)>30*3600e3?`<em>${esc(t.stalePf)} ${esc(fmtDate(p.lastOk))}</em>`:esc(t.nposts(p.posts)));
       return `<div><b>${dot(k)}${esc(PFE[k])}</b>${esc(t.sf)} <span class="num">${full(p.followers)}</span><br>${esc(t.sv)} <span class="num">${full(p.views)}</span><br>${esc(t.se)} <span class="num">${full(p.engagement)}</span><br>${st}${p.url?`<br><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t.profile)} ↗</a>`:''}</div>`}).join('')}</div></td></tr>`:'';
-    return `<tr class="row r${i+1}" data-id="${esc(c.id)}" aria-expanded="${o}"><td>${i+1}</td><td><div class="who">${av(c)}<div>${esc(c.name)}${i===0?`<span class="crown">${esc(t.crown)}</span>`:''}<div class="pfs">${Object.keys(c.platforms).map(dot).join('')}</div></div></div></td><td class="num">${both(r.s.views)}<div class="vb"><i style="width:${(r.s[key]/top*100).toFixed(1)}%"></i></div></td><td class="num">${short(r.s.followers)}</td><td class="num hide-s">${both(r.s.eng)}</td></tr>${sub}`;
+    return `<tr class="row r${i+1}" data-id="${esc(c.id)}" aria-expanded="${o}"><td>${i+1}</td><td><div class="who">${av(c)}<div>${esc(c.name)}${i===0?`<span class="crown">${esc(t.crown)}</span>`:''}<div class="pfs">${pfsOf(c).map(dot).join('')}</div></div></div></td><td class="num">${both(r.s.views)}<div class="vb"><i style="width:${(r.s[key]/top*100).toFixed(1)}%"></i></div></td><td class="num">${short(r.s.followers)}</td><td class="num hide-s">${both(r.s.eng)}</td></tr>${sub}`;
   }).join(''):`<tr><td colspan="5" class="empty">${esc(t.none)}</td></tr>`;
   const m=$('#more');m.hidden=rows.length<=10;m.textContent=all?t.less:t.more(rows.length);
 
