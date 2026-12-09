@@ -1,0 +1,7 @@
+{
+  "name": "creator-leaderboard",
+  "private": true,
+  "type": "module",
+  "scripts": { "update": "node scripts/fetch.mjs" },
+  "engines": { "node": ">=20" }
+}
