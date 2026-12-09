@@ -3,26 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator Board</title>
-<meta name="claude:search" content="A public creator leaderboard for a Malaysian comedy short-video team, ranking its creators by real views across Facebook, Instagram, TikTok and Douyin. Visitors switch platforms, compare followers, views and engagement, open a creator for a per-platform breakdown and browse top videos shown as video covers. Kopitiam-green page with white sticker cards and big yellow serif titles with black shadow, in Chinese or English.">
+<title>ZAN23 Creator Leaderboard</title>
+<meta name="claude:search" content="A public creator leaderboard for the ZAN23 creator team, ranking creators by real views across Facebook, Instagram, TikTok and Douyin. Visitors switch platforms, compare followers, views and engagement, open a creator for a per-platform breakdown and browse the top videos. Clean white analytics layout with one yellow highlight, in Chinese or English, like a creator stats dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cheeky Malaysian comedy crew showing off real numbers — loud, warm, no 吹水
-   IDEA: the creator's own video cover: big yellow 简宋-style 花字 with a black shadow, stuck on a kopitiam-green wall
-   PICTURE: a fanned stack of the top three creators' best video covers in the hero
-   COLOUR+TYPE: tile green field, yellow titles, white sticker cards with ink borders, chilli-red for the leader; Noto Serif SC 900 + Noto Sans SC
-   LAYOUT: title + cover stack, platform stickers, three totals, ranking card, cover wall */
-:root{color-scheme:light;--g:#0d6650;--g2:#0a5241;--y:#ffd60a;--r:#e8392f;--ink:#141414;--mute:#5d6660;--paper:#fff;--line:#141414;
---fb:#3b6cf6;--ig:#e33d8b;--tt:#111;--dy:#7c4dff;--sh:5px 5px 0 #0a0a0a}
+/* VOICE: a calm, trustworthy stats page for a creator agency — facts first, no decoration
+   IDEA: an audited results sheet: ruled rows, tabular figures, one highlighter mark on the headline number
+   PICTURE: the ranking itself, with the leading creator's best video as a framed exhibit in the header
+   COLOUR+TYPE: white page, ink #101418, slate greys, one warm-yellow highlighter; Manrope + Noto Sans SC
+   LAYOUT: title and leader exhibit, platform tabs, three key figures, ranking table, video grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--soft:light-dark(#f5f6f8,#171c22);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6573,#9aa4b2);--line:light-dark(#e3e6ea,#262d36);--hi:#ffd84a;--hiInk:#101418;
+--fb:#3b6cf6;--ig:#e1306c;--tt:light-dark(#101418,#eef1f4);--dy:#7c4dff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--g);color:#fff;font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;
-background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px}
-.wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
-.hua{font-family:"Noto Serif SC","Songti SC",STSong,serif;font-weight:900;color:var(--y);text-shadow:3px 3px 0 #000,0 0 1px #000;letter-spacing:.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -30,73 +29,62 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2
 <body>
 
 <style>
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
-.brand b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--y);color:var(--ink);border:2px solid #000;box-shadow:3px 3px 0 #000;font-family:"Noto Serif SC",serif;font-size:20px}
-.seg{display:inline-flex;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:3px;gap:3px;box-shadow:3px 3px 0 #000}
-.seg button{border:0;background:none;border-radius:8px;padding:6px 12px;min-height:38px;color:var(--mute);font-weight:700;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.brand b{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:16px}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:7px;padding:6px 12px;min-height:36px;color:var(--mute);font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 </style>
 <div class="wrap">
 <header class="top">
-  <div class="brand"><b id="mark">衍</b><span id="site">Creator</span></div>
+  <div class="brand"><b id="mark">Z</b><span id="site">ZAN23</span></div>
   <div class="seg" role="group" aria-label="Language"><button data-lang="zh">中文</button><button data-lang="en">EN</button></div>
 </header>
 </div>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(20px,4vw,48px) 0 clamp(28px,4vw,44px)}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);border:2px solid #000;border-radius:99px;padding:4px 14px;font-size:14px;font-weight:900;box-shadow:3px 3px 0 #000}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--r);animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.25}}
-h1{margin:20px 0 16px;line-height:1.12;text-wrap:balance}
-h1 .l1{display:block;font-size:clamp(46px,8vw,84px)}
-h1 .l2{display:block;font-size:clamp(28px,4.4vw,46px);margin-top:4px}
-.lede{max-width:32em;margin:0 0 14px;font-size:17px;color:#e6f2ec}
-.upd{font-size:13px;color:#bfe0d3;margin:0}
-.upd b{color:#fff}
-.note{display:none;margin-top:14px;font-size:13px;color:var(--ink);background:var(--y);border:2px solid #000;border-radius:8px;padding:5px 12px;font-weight:700;width:fit-content;box-shadow:3px 3px 0 #000}
-.note.on{display:block}
-.stack{position:relative;height:clamp(300px,36vw,400px)}
-.cv{position:absolute;top:50%;left:50%;width:clamp(150px,17vw,200px);aspect-ratio:9/16;border:3px solid #000;border-radius:14px;overflow:hidden;box-shadow:var(--sh);background:#333;transition:transform .35s}
-.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cv .cap{position:absolute;left:8px;right:8px;top:14%;text-align:center;font-size:clamp(17px,1.9vw,22px);line-height:1.25}
-.cv .who{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-weight:900;font-size:13px;display:flex;justify-content:space-between;gap:6px}
-.cv .tag{position:absolute;top:-2px;right:-2px;background:var(--r);color:#fff;font-weight:900;font-size:13px;padding:3px 10px;border:2px solid #000;border-radius:0 12px 0 10px}
-.cv:nth-child(1){transform:translate(-115%,-46%) rotate(-8deg)}
-.cv:nth-child(2){transform:translate(15%,-46%) rotate(7deg)}
-.cv:nth-child(3){transform:translate(-50%,-52%) rotate(-1deg);z-index:2}
-.stack:hover .cv:nth-child(1){transform:translate(-125%,-46%) rotate(-11deg)}
-.stack:hover .cv:nth-child(2){transform:translate(25%,-46%) rotate(10deg)}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.stack{height:340px}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(28px,5vw,56px) 0 clamp(24px,4vw,40px)}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute)}
+.kick i{width:8px;height:8px;border-radius:50%;background:#1fa463;box-shadow:0 0 0 4px rgba(31,164,99,.15)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.025em;margin:12px 0 14px;font-weight:800;text-wrap:balance}
+.lede{color:var(--mute);max-width:34em;margin:0 0 14px;font-size:17px}
+.upd{font-size:13px;color:var(--mute);margin:0}.upd b{color:var(--ink);font-weight:700}
+.note{display:none;margin-top:12px;font-size:13px;color:var(--hiInk);background:var(--hi);border-radius:6px;padding:4px 10px;font-weight:700;width:fit-content}.note.on{display:block}
+.feat{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--soft);color:inherit;text-decoration:none}
+.feat .th{border-radius:10px}
+.feat small{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.feat strong{display:block;font-size:18px;font-weight:800;margin-bottom:6px}
+.feat p{margin:0 0 10px;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.feat .v{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.feat .v span{font-size:13px;color:var(--mute);font-weight:600;margin-left:6px}
+@media(max-width:780px){.hero{grid-template-columns:1fr}}
 </style>
 <div class="wrap">
 <section class="hero">
   <div>
-    <span class="pill"><i></i><span data-t="pill">LIVE · 每日更新</span></span>
-    <h1 class="hua"><span class="l1" id="h1a">数字说话</span><span class="l2" id="h1b">创作者排行榜</span></h1>
+    <span class="kick"><i></i><span data-t="pill">每日自动更新</span></span>
+    <h1 id="h1">ZAN23 创作者排行榜</h1>
     <p class="lede" data-t="lede"></p>
     <p class="upd" id="upd">&nbsp;</p>
     <p class="note" id="note" data-t="sample"></p>
   </div>
-  <div class="stack" id="stack" aria-hidden="true"></div>
+  <div id="feat"></div>
 </section>
 </div>
 
 <style>
-.tabs{display:flex;gap:10px;padding:4px 6px 10px 2px}
-.tabs button{flex:none;display:flex;align-items:center;gap:8px;border:2px solid #000;background:var(--paper);color:var(--ink);border-radius:99px;padding:8px 18px;min-height:44px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 #000;transition:transform .15s}
-.tabs button:hover{transform:translate(-1px,-1px)}
-.tabs button[aria-pressed=true]{background:var(--y)}
-.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;border:1.5px solid #000}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:14px 0 34px}
-.card{background:var(--paper);color:var(--ink);border:2.5px solid #000;border-radius:16px;padding:18px 22px;box-shadow:var(--sh)}
-.card:nth-child(1){transform:rotate(-1deg)}.card:nth-child(3){transform:rotate(.8deg)}
-.card h3{margin:0;font-size:15px;font-weight:900}
-.big{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(28px,3.8vw,40px);line-height:1.15;margin:6px 0 2px}
-.card small{font-size:13px;color:var(--mute);font-weight:500}
-.card.lead{background:var(--y)}
-@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.stats .card:nth-child(2){grid-column:1/-1;order:-1}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;display:flex;align-items:center;gap:8px;border:0;border-bottom:2px solid transparent;background:none;padding:12px 14px;min-height:46px;color:var(--mute);font-weight:700;font-size:15px;margin-bottom:-1px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:24px 0 36px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card{padding:20px 24px;border-left:1px solid var(--line)}.card:first-child{border-left:0}
+.card h3{margin:0;font-size:14px;color:var(--mute);font-weight:600}
+.big{font-size:clamp(28px,3.6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:6px 0 2px;width:fit-content}
+.card.lead .big{background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,transparent 92%);color:var(--ink)}
+.card small{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.stats{grid-template-columns:1fr}.card{border-left:0;border-top:1px solid var(--line)}.card:first-child{border-top:0}}
 </style>
 <div class="wrap">
   <nav class="tabs scroll" id="tabs" aria-label="Platforms"></nav>
@@ -104,36 +92,34 @@ h1 .l2{display:block;font-size:clamp(28px,4.4vw,46px);margin-top:4px}
 </div>
 
 <style>
-.panel{background:var(--paper);color:var(--ink);border:2.5px solid #000;border-radius:20px;padding:22px clamp(14px,2.6vw,28px);margin-bottom:38px;box-shadow:7px 7px 0 #000}
+.panel{margin-bottom:44px}
 .phead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:10px}
-.phead h2{margin:0;font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(26px,3vw,32px);line-height:1.2}
+.phead h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.015em}
 .phead p{margin:2px 0 0;color:var(--mute);font-size:14px}
 table{width:100%;border-collapse:collapse}
-th{font-size:12px;color:var(--mute);font-weight:700;text-align:right;padding:6px 12px;border-bottom:2.5px solid #000}
+th{font-size:12px;color:var(--mute);font-weight:700;text-align:right;padding:10px 12px;border-bottom:1px solid var(--line)}
 th:nth-child(-n+2){text-align:left}
-td{padding:12px;text-align:right;border-bottom:1.5px dashed #c9cfcb;font-weight:700}
-td:first-child{text-align:left;width:52px;font-family:"Noto Serif SC",serif;font-size:22px;font-weight:900;color:#9aa39e}
+td{padding:14px 12px;text-align:right;border-bottom:1px solid var(--line);font-weight:600}
+td:first-child{text-align:left;width:48px;color:var(--mute);font-weight:700}
 td:nth-child(2){text-align:left}
-tr.row{cursor:pointer}
-tr.row:hover td{background:#f4f7f5}
-tr.r1 td{background:var(--y)!important;border-bottom:2.5px solid #000}tr.r1 td:first-child{color:var(--ink)}
-tr.r2 td:first-child,tr.r3 td:first-child{color:var(--ink)}
-.who{display:flex;align-items:center;gap:12px;font-weight:900}
-.who .pfs{display:flex;gap:4px;margin-top:3px}
-.crown{display:inline-block;margin-left:6px;background:var(--r);color:#fff;font-size:11px;padding:1px 7px;border-radius:6px;border:1.5px solid #000;vertical-align:2px}
-.av{position:relative;overflow:hidden;width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;color:#000;font-size:17px;border:2px solid #000;font-family:"Noto Serif SC",serif}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--soft)}
+tr.r1 td:first-child{color:var(--ink)}
+.who{display:flex;align-items:center;gap:12px;font-weight:700}
+.who .pfs{display:flex;gap:5px;margin-top:4px}
+.crown{display:inline-block;margin-left:8px;background:var(--hi);color:var(--hiInk);font-size:11px;font-weight:800;padding:1px 7px;border-radius:5px;vertical-align:2px}
+.av{position:relative;overflow:hidden;width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;color:#101418;font-size:15px}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sub td,.sub td:first-child{padding:6px 12px 16px;background:#f4f7f5;font:inherit;font-size:14px;color:inherit;width:auto}
-.bd{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;text-align:left}
-.bd div{background:#fff;border:2px solid #000;border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute);font-weight:500}
-.bd b{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:14px;margin-bottom:4px}
-.bd a{color:var(--g);font-weight:900}
-.bd em{font-style:normal;color:var(--r);font-weight:700}
+.sub td,.sub td:first-child{padding:4px 12px 18px;background:var(--soft);font-weight:500;color:inherit;width:auto}
+.bd{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;text-align:left}
+.bd div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--mute)}
+.bd b{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:14px;margin-bottom:6px}
+.bd a{color:var(--ink);font-weight:700}
+.bd em{font-style:normal;color:#d1453b;font-weight:600}
 .short{display:none}
-.more{display:block;margin:16px auto 0;border:2px solid #000;background:var(--y);border-radius:12px;padding:10px 20px;min-height:44px;color:var(--ink);font-weight:900;box-shadow:3px 3px 0 #000}
+.more{display:block;margin:16px auto 0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700}
 .more[hidden]{display:none}
 .empty{color:var(--mute);text-align:center;padding:30px 0}
-@media(max-width:620px){.full{display:none}.short{display:inline}td,th{padding:10px 6px}td:first-child{width:30px;font-size:18px}.av{width:34px;height:34px;font-size:14px}.who{gap:8px;font-size:14px}.hide-s{display:none}}
+@media(max-width:620px){.full{display:none}.short{display:inline}td,th{padding:12px 6px}td:first-child{width:28px}.av{width:34px;height:34px;font-size:13px}.who{gap:8px;font-size:14px}.hide-s{display:none}}
 </style>
 <div class="wrap">
 <section class="panel">
@@ -147,48 +133,45 @@ tr.r2 td:first-child,tr.r3 td:first-child{color:var(--ink)}
 </div>
 
 <style>
-.wall-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
-.wall-h h2{margin:0;font-size:clamp(32px,4.4vw,46px);line-height:1.15}
-.wall-h p{margin:4px 0 0;color:#bfe0d3;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:20px}
-.post{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:2.5px solid #000;border-radius:16px;overflow:hidden;text-decoration:none;box-shadow:var(--sh);transition:transform .2s}
-.post:hover{transform:translate(-2px,-3px) rotate(-.6deg)}
-.th{position:relative;aspect-ratio:3/4;background:#2a2f2c;overflow:hidden;border-bottom:2.5px solid #000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.post{display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.th{position:relative;aspect-ratio:3/4;background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.th .cap{position:absolute;left:8px;right:8px;top:22%;text-align:center;font-size:19px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.rk{position:absolute;top:8px;left:8px;background:#fff;border:2px solid #000;border-radius:8px;padding:0 8px;font-size:14px;font-weight:900;color:var(--ink)}
-.rk.g{background:var(--y)}
-.vw{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-weight:900;font-size:18px;color:#fff}
-.pb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.pb strong{font-size:14px;display:flex;align-items:center;gap:6px;font-weight:900}
-.ms{display:flex;gap:12px;font-size:12px;color:var(--mute);margin-top:auto;font-weight:700}
+.ph{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.rk{position:absolute;top:8px;left:8px;background:rgba(16,20,24,.72);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:800}
+.rk.g{background:var(--hi);color:var(--hiInk)}
+.vw{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-weight:800;font-size:16px;color:#fff}
+.post:hover .th{border-color:var(--mute)}
+.pb{padding:10px 2px 0;display:flex;flex-direction:column;gap:4px}
+.pb strong{font-size:14px;display:flex;align-items:center;gap:6px;font-weight:700}
+.pb p{margin:0;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ms{display:flex;gap:12px;font-size:12px;color:var(--mute);font-weight:600}
 .ms span{display:inline-flex;align-items:center;gap:4px}
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:12px}.vw{font-size:15px}.th .cap{font-size:15px}}
-footer{color:#bfe0d3;font-size:13px;padding:30px 0 44px;text-align:center}
-footer b{color:var(--y)}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+footer{color:var(--mute);font-size:13px;padding:26px 0 44px;border-top:1px solid var(--line);text-align:center}
 </style>
 <div class="wrap">
-<section>
-  <div class="wall-h">
-    <div><h2 class="hua" data-t="topV">热门作品</h2><p id="vsub"></p></div>
+<section class="panel">
+  <div class="phead">
+    <div><h2 data-t="topV">热门作品</h2><p id="vsub"></p></div>
     <div class="seg" id="vsort"></div>
   </div>
   <div class="grid" id="grid"></div>
 </section>
-<footer><span id="foot"></span><br><b>Made in Malaysia</b></footer>
+<footer><span id="foot"></span></footer>
 </div>
 
 <script>
 {
 const T={
- zh:{pill:'LIVE · 每日更新',h1a:'数字说话',h1b:n=>`${n} 创作者排行榜`,lede:'每位合作创作者，按真实播放排名。不 P 图，不吹水，每天早上自己更新。',
+ zh:{pill:'每日自动更新',h1b:n=>`${n} 创作者排行榜`,lede:'旗下每位创作者的公开数据，按真实播放排名。数据直接来自各平台，每天早上自动更新。',lead:'目前榜首',best:'最高播放作品',
   upd:(l,n)=>`上次更新 <b>${l}</b> · 下次 明天 <b>${n}</b> 起`,stale:(c,d)=>` · ${c} 个账号自 ${d} 起没更新到`,
   sample:'示例数据：第一次每日更新后会换成真实创作者',all:'全部平台',tf:'总粉丝',tv:'总播放',te:'总互动',
   creators:n=>`${n} 位创作者`,posts:n=>`共 ${n} 条作品`,lcs:'点赞 + 评论 + 分享',topC:'创作者排名',topV:'热门作品',creator:'创作者',views:'播放',followers:'粉丝',eng:'互动',
   by:{views:'按播放',followers:'按粉丝',eng:'按互动'},sv:'播放',sf:'粉丝',se:'互动',more:n=>`看全部 ${n} 位`,less:'只看前 10',crown:'榜首',
   profile:'去主页看看',manual:'手动填写',stalePf:'没更新到，最后一次',never:'还没抓到',nposts:n=>`已追踪 ${n} 条作品`,none:'这个平台暂时没有数据。',
   foot:'数字是各平台公开数据，每天自动收集；播放量是开始追踪以来所有作品的累计。',pfAll:'全部平台'},
- en:{pill:'LIVE · updated daily',h1a:'Numbers talk.',h1b:n=>`The ${n} board`,lede:'Every creator we work with, ranked by real views. No photoshop, no 吹水 — it updates itself every morning.',
+ en:{pill:'Updated daily',h1b:n=>`${n} Creator Leaderboard`,lede:'Public numbers for every creator we work with, ranked by real views. Pulled straight from each platform every morning.',lead:'Leading now',best:'top video',
   upd:(l,n)=>`Last updated <b>${l}</b> · next tomorrow from <b>${n}</b>`,stale:(c,d)=>` · ${c} account${c>1?'s':''} not updated since ${d}`,
   sample:'Sample data — real creators appear after the first daily run',all:'All platforms',tf:'Total followers',tv:'Total views',te:'Total engagement',
   creators:n=>`${n} creators`,posts:n=>`across ${n} posts`,lcs:'likes + comments + shares',topC:'Top creators',topV:'Top videos',creator:'Creator',views:'Views',followers:'Followers',eng:'Engagement',
@@ -205,9 +188,9 @@ const short=n=>cf.format(n||0);
 const both=n=>`<span class="full">${full(n)}</span><span class="short">${short(n)}</span>`;
 const hue=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 const first=s=>esc([...(s||'?')][0]);
-const av=c=>`<span class="av" style="background:hsl(${hue(c.id)} 80% 72%)">${first(c.name)}${c.avatar?`<img src="${esc(c.avatar)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;
+const av=c=>`<span class="av" style="background:hsl(${hue(c.id)} 35% 86%)">${first(c.name)}${c.avatar?`<img src="${esc(c.avatar)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;
 const dot=p=>`<span class="dot" style="background:${PF[p][1]}" title="${PFE[p]}"></span>`;
-const bg=p=>`linear-gradient(160deg,hsl(${hue(p.id)} 35% 42%),hsl(${(hue(p.id)+40)%360} 45% 22%))`;
+const bg=p=>'';
 const img=p=>p.thumb?`<img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:'';
 const I={like:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',cmt:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>',shr:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 4l7 7-7 7v-4c-5 0-8.5 1.6-11 5 1-5 4-10 11-11z"/></svg>'};
 
@@ -231,7 +214,7 @@ function render(){
   document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
   $('#site').textContent=name;$('#mark').textContent=[...name][0];
-  $('#h1a').textContent=t.h1a;$('#h1b').textContent=t.h1b(name);document.title=`${name} · ${t.topC}`;
+  $('#h1').textContent=t.h1b(name);document.title=`${name} · ${t.topC}`;
   $('#upd').innerHTML=t.upd(esc(fmtDate(D.updatedAt)),esc(D.schedule||'08:07'))+(D.staleCount?esc(t.stale(D.staleCount,fmtDate(D.staleSince))):'');
   $('#note').classList.toggle('on',!!D.sample);
   $('#tabs').innerHTML=['all',...Object.keys(PF)].map(k=>`<button data-pf="${k}" aria-pressed="${pf===k}">${k==='all'?'':dot(k)}${k==='all'?t.all:esc(L==='zh'?PF[k][0]:PFE[k])}</button>`).join('');
@@ -259,17 +242,16 @@ function render(){
 
   const byId=Object.fromEntries(D.creators.map(c=>[c.id,c]));
   const posts=D.posts.filter(p=>byId[p.creator]&&(pf==='all'||p.platform===pf));
-  // hero: best video of each of the top three creators
-  const top3=rows.slice(0,3).map(r=>posts.filter(p=>p.creator===r.c.id).sort((a,b)=>b.views-a.views)[0]).filter(Boolean);
-  const order=[top3[1],top3[2],top3[0]].filter(Boolean);
-  $('#stack').innerHTML=order.map(p=>`<div class="cv" style="background:${bg(p)}">${img(p)}${p.thumb?'':`<div class="cap hua">${esc(p.caption.slice(0,22))}</div>`}<div class="who"><span>${esc(byId[p.creator].name)}</span><span class="num">▶ ${short(p.views)}</span></div>${p===top3[0]?`<span class="tag">${esc(t.crown)}</span>`:''}</div>`).join('');
+  // header exhibit: the leading creator's best video
+  const lead=rows[0]&&posts.filter(p=>p.creator===rows[0].c.id).sort((a,b)=>b.views-a.views)[0];
+  $('#feat').innerHTML=lead?`<${lead.url?'a':'div'} class="feat"${lead.url?` href="${esc(lead.url)}" target="_blank" rel="noopener"`:''}><div class="th">${img(lead)}${lead.thumb?'':`<div class="ph">${esc(PFE[lead.platform])}</div>`}</div><div><small>${esc(t.lead)}</small><strong>${esc(rows[0].c.name)}</strong><p>${esc(lead.caption)}</p><div class="v num">${short(lead.views)}<span>${esc(t.sv)} · ${esc(t.best)}</span></div></div></${lead.url?'a':'div'}>`:'';
 
   $('#vsub').textContent=`${pfLabel} · ${t.by[vs]}`;
   $('#vsort').innerHTML=[['views',t.sv],['eng',t.se]].map(([k,l])=>`<button data-vs="${k}" aria-pressed="${vs===k}">${esc(l)}</button>`).join('');
   const list=[...posts].sort((a,b)=>vs==='views'?b.views-a.views:eng(b)-eng(a)).slice(0,12);
   $('#grid').innerHTML=list.length?list.map((p,i)=>{const c=byId[p.creator],tag=p.url?'a':'div';
-    return `<${tag} class="post"${p.url?` href="${esc(p.url)}" target="_blank" rel="noopener"`:''}><div class="th" style="background:${bg(p)}">${img(p)}${p.thumb?'':`<div class="cap hua">${esc(p.caption.slice(0,30))}</div>`}<span class="rk${i<3?' g':''}">${i+1}</span><div class="vw num">${vs==='views'?'▶ '+short(p.views):'♥ '+short(eng(p))}</div></div>
-      <div class="pb"><strong>${dot(p.platform)}${esc(c.name)}</strong><div class="ms num"><span>${I.like} ${short(p.likes)}</span><span>${I.cmt} ${short(p.comments)}</span><span>${I.shr} ${short(p.shares)}</span></div></div></${tag}>`}).join('')
+    return `<${tag} class="post"${p.url?` href="${esc(p.url)}" target="_blank" rel="noopener"`:''}><div class="th" >${img(p)}${p.thumb?'':`<div class="ph">${esc(PFE[p.platform])}</div>`}<span class="rk${i<3?' g':''}">${i+1}</span><div class="vw num">${vs==='views'?'▶ '+short(p.views):'♥ '+short(eng(p))}</div></div>
+      <div class="pb"><strong>${dot(p.platform)}${esc(c.name)}</strong><p>${esc(p.caption)}</p><div class="ms num"><span>${I.like} ${short(p.likes)}</span><span>${I.cmt} ${short(p.comments)}</span><span>${I.shr} ${short(p.shares)}</span></div></div></${tag}>`}).join('')
     :`<p class="empty">${esc(t.none)}</p>`;
   $('#foot').textContent=t.foot;
 }
