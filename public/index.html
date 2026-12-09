@@ -262,7 +262,7 @@ function render(){
   // hero: best video of each of the top three creators
   const top3=rows.slice(0,3).map(r=>posts.filter(p=>p.creator===r.c.id).sort((a,b)=>b.views-a.views)[0]).filter(Boolean);
   const order=[top3[1],top3[2],top3[0]].filter(Boolean);
-  $('#stack').innerHTML=order.map(p=>`<div class="cv" style="background:${bg(p)}">${img(p)}<div class="cap hua">${esc(p.caption.slice(0,22))}</div><div class="who"><span>${esc(byId[p.creator].name)}</span><span class="num">▶ ${short(p.views)}</span></div>${p===top3[0]?`<span class="tag">${esc(t.crown)}</span>`:''}</div>`).join('');
+  $('#stack').innerHTML=order.map(p=>`<div class="cv" style="background:${bg(p)}">${img(p)}${p.thumb?'':`<div class="cap hua">${esc(p.caption.slice(0,22))}</div>`}<div class="who"><span>${esc(byId[p.creator].name)}</span><span class="num">▶ ${short(p.views)}</span></div>${p===top3[0]?`<span class="tag">${esc(t.crown)}</span>`:''}</div>`).join('');
 
   $('#vsub').textContent=`${pfLabel} · ${t.by[vs]}`;
   $('#vsort').innerHTML=[['views',t.sv],['eng',t.se]].map(([k,l])=>`<button data-vs="${k}" aria-pressed="${vs===k}">${esc(l)}</button>`).join('');
