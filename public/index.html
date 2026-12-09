@@ -13,7 +13,7 @@
    PICTURE: the ranking itself, with the leading creator's best video as a framed exhibit in the header
    COLOUR+TYPE: white page, ink #101418, slate greys, one warm-yellow highlighter; Manrope + Noto Sans SC
    LAYOUT: title and leader exhibit, platform tabs, three key figures, ranking table, video grid */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--soft:light-dark(#f5f6f8,#171c22);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6573,#9aa4b2);--line:light-dark(#e3e6ea,#262d36);--hi:#ffd84a;--hiInk:#101418;
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--soft:light-dark(#f5f6f8,#171c22);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6573,#9aa4b2);--line:light-dark(#e3e6ea,#262d36);--hi:#ffd84a;--hiInk:#101418;--hlbg:light-dark(#ffd84a,transparent);--hlink:light-dark(#101418,#ffd84a);
 --fb:#3b6cf6;--ig:#e1306c;--tt:light-dark(#101418,#eef1f4);--dy:#7c4dff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -82,7 +82,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.025em;margin
 .card{padding:20px 24px;border-left:1px solid var(--line)}.card:first-child{border-left:0}
 .card h3{margin:0;font-size:14px;color:var(--mute);font-weight:600}
 .big{font-size:clamp(28px,3.6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:6px 0 2px;width:fit-content}
-.card.lead .big{background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,transparent 92%);color:var(--ink)}
+.card.lead .big{background:linear-gradient(transparent 58%,var(--hlbg) 58%,var(--hlbg) 92%,transparent 92%);color:var(--hlink)}
 .card small{font-size:13px;color:var(--mute)}
 @media(max-width:700px){.stats{grid-template-columns:1fr}.card{border-left:0;border-top:1px solid var(--line)}.card:first-child{border-top:0}}
 </style>
