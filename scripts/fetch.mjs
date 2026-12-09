@@ -54,7 +54,15 @@ async function j(url, opt = {}) {
 // 在 Apify 上跑一个 Actor，等它跑完，返回结果数组
 async function apify(actor, input) {
   const h = { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' };
-  let run = (await j(`https://api.apify.com/v2/acts/${actor.replace('/', '~')}/runs`, { method: 'POST', headers: h, body: JSON.stringify(input) })).data;
+  let run;
+  for (let i = 0; ; i++) {
+    try { run = (await j(`https://api.apify.com/v2/acts/${actor.replace('/', '~')}/runs`, { method: 'POST', headers: h, body: JSON.stringify(input) })).data; break; }
+    catch (e) {
+      // 免费方案最多同时跑 5 个：排队等一下再试
+      if (i < 20 && /concurrent|402|429/.test(e.message)) { await new Promise(r => setTimeout(r, 30e3)); continue; }
+      throw e;
+    }
+  }
   const t0 = Date.now();
   while (!['SUCCEEDED', 'FAILED', 'ABORTED', 'TIMED-OUT'].includes(run.status)) {
     if (Date.now() - t0 > 25 * 60e3) throw new Error(`${actor} 超时`);
@@ -103,20 +111,30 @@ const P = {
   instagram: {
     profileUrl: h => `https://www.instagram.com/${h}/`,
     async fetch(hs, o) {
-      const items = await apify(o.actor || 'apify/instagram-profile-scraper', { usernames: hs, resultsLimit: o.perProfile });
-      return items.filter(i => i.username).map(i => ({
-        handle: i.username.toLowerCase(),
-        followers: num(i.followersCount),
-        avatar: i.profilePicUrlHD || i.profilePicUrl,
-        posts: (i.latestPosts || []).map(p => ({
-          id: String(p.id || p.shortCode),
-          url: p.url || `https://www.instagram.com/p/${p.shortCode}/`,
-          caption: p.caption || '', thumb: p.displayUrl,
-          views: num(p.videoPlayCount ?? p.videoViewCount),
-          likes: num(p.likesCount), comments: num(p.commentsCount), shares: 0,
-          publishedAt: toISO(p.timestamp),
-        })),
-      }));
+      // 资料页只给粉丝数（帖子赞数/播放常被隐藏），播放和赞数用 Reels 工具另外抓
+      const [profiles, reels] = await Promise.all([
+        apify(o.actor || 'apify/instagram-profile-scraper', { usernames: hs, resultsLimit: o.perProfile }),
+        apify(o.reelsActor || 'apify/instagram-reel-scraper', { username: hs, resultsLimit: o.perProfile, skipTrialReels: true, includeSharesCount: true })
+          .catch(e => { console.warn(`  ⚠ instagram reels 失败：${e.message}`); return []; }),
+      ]);
+      const toPost = p => ({
+        id: String(p.shortCode || p.id),
+        url: p.url || `https://www.instagram.com/p/${p.shortCode}/`,
+        caption: p.caption || '', thumb: p.displayUrl,
+        views: num(p.videoPlayCount ?? p.videoViewCount),
+        likes: num(p.likesCount), comments: num(p.commentsCount), shares: num(p.sharesCount),
+        publishedAt: toISO(p.timestamp),
+      });
+      return profiles.filter(i => i.username).map(i => {
+        const h = i.username.toLowerCase();
+        const posts = new Map((i.latestPosts || []).map(p => [String(p.shortCode || p.id), toPost(p)]));
+        for (const r of reels) {
+          if (String(r.ownerUsername || '').toLowerCase() !== h) continue;
+          const p = toPost(r), old = posts.get(p.id) || {};
+          posts.set(p.id, { ...old, ...p, likes: Math.max(p.likes, old.likes || 0), comments: Math.max(p.comments, old.comments || 0) });
+        }
+        return { handle: h, followers: num(i.followersCount), avatar: i.profilePicUrlHD || i.profilePicUrl, posts: [...posts.values()] };
+      });
     },
   },
   tiktok: {
@@ -208,7 +226,7 @@ async function saveImg(src, name, force = false) {
 // ---------- 抓取 ----------
 if (!TOKEN) console.warn('⚠ 没有 APIFY_TOKEN：跳过抓取，只用现有数据重新生成 data.json');
 else {
-  await Promise.all(PFS.map(async pf => {
+  for (const pf of PFS) await (async () => {
     const o = { perProfile: 20, ...(cfg.apify?.[pf] || {}) };
     if (o.enabled === false) return;
     const handles = [...new Set(cfg.creators.map(c => clean(pf, c[pf])).filter(Boolean))];
@@ -235,7 +253,8 @@ else {
       const missing = handles.filter(h => !accounts.some(a => a.handle === h));
       if (missing.length) console.warn(`  ⚠ ${pf} 没抓到：${missing.join(', ')}`);
     } catch (e) { console.warn(`✗ ${pf} 失败：${e.message}`); }
-  }));
+  })();
+  for (const [k, p] of Object.entries(state.posts)) if (p.platform === 'instagram' && /^instagram:\d+$/.test(k)) delete state.posts[k];
   await fs.mkdir(path.dirname(STATE_FILE), { recursive: true });
   await fs.writeFile(STATE_FILE, JSON.stringify(state));
 }
