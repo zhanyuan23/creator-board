@@ -2,7 +2,11 @@ name: Update leaderboard
 
 on:
   schedule:
-    - cron: '7 0 * * *'   # 每天 00:07 UTC = 马来西亚 08:07
+    # GitHub 的定时偶尔会被延迟或跳过，所以每天排 3 次：
+    # 马来西亚时间 08:23 / 09:47 / 11:13。已经更新过的话，后面那几次会自动跳过。
+    - cron: '23 0 * * *'
+    - cron: '47 1 * * *'
+    - cron: '13 3 * * *'
   workflow_dispatch:       # 也可以在 Actions 页面手动按 Run workflow
   push:
     branches: [main]
@@ -27,16 +31,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Already updated recently?
+        id: check
+        if: github.event_name == 'schedule'
+        run: |
+          age=$(node -e "try{const d=require('./public/data.json');console.log(Math.floor((Date.now()-Date.parse(d.updatedAt))/3600e3))}catch(e){console.log(999)}")
+          echo "data age: ${age}h"
+          if [ "$age" -lt 6 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.skip != 'true'
         with:
           node-version: 20
 
       - name: Fetch data
+        if: steps.check.outputs.skip != 'true'
         run: node scripts/fetch.mjs
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
 
       - name: Save data
+        if: steps.check.outputs.skip != 'true'
         run: |
           git config user.name "leaderboard-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -46,8 +61,11 @@ jobs:
           git push
 
       - uses: actions/configure-pages@v5
+        if: steps.check.outputs.skip != 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.skip != 'true'
         with:
           path: public
       - id: deploy
+        if: steps.check.outputs.skip != 'true'
         uses: actions/deploy-pages@v4
